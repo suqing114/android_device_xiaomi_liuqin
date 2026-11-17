@@ -21,6 +21,8 @@ PRODUCT_AAPT_PREF_CONFIG := xxxhdpi
 PRODUCT_SHIPPING_API_LEVEL := 33
 
 # Audio
+$(call soong_config_set_bool,qtiaudio,pal_cirrus_calibration,true)
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/mixer_paths_waipio_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_cape/mixer_paths_waipio_mtp.xml
 
