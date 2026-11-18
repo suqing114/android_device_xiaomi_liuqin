@@ -32,7 +32,7 @@
     <integer name="config_defaultRefreshRateInZone">144</integer>
     <integer name="config_multiuserMaximumUsers">8</integer>
     <integer name="config_num_physical_slots">0</integer>
-    <fraction name="config_autoBrightnessAdjustmentMaxGamma">3%</fraction>
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">300%</fraction>
 
     <!-- Full-screen tablet: no display cutout. -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false"></string>
@@ -87,90 +87,140 @@
         <item>500</item>
     </integer-array>
 
-    <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
-         The N entries of this array define N + 1 control points as follows:
-         (1-based arrays)
-
-         Point 1:            (0, value[1]):             lux <= 0
-         Point 2:     (level[1], value[2]):  0        < lux <= level[1]
-         Point 3:     (level[2], value[3]):  level[2] < lux <= level[3]
-         ...
-         Point N+1: (level[N], value[N+1]):  level[N] < lux
-
-         The control points must be strictly increasing.  Each control point
-         corresponds to an entry in the brightness backlight values arrays.
-         For example, if lux == level[1] (first element of the levels array)
-         then the brightness will be determined by value[2] (second element
-         of the brightness values array).
-
-         Spline interpolation is used to determine the auto-brightness
-         backlight values for lux levels between these control points.
-
-         Must be overridden in platform specific overlays -->
+    <!-- Product lux-to-nits curve, limited to the calibrated range of both M81 panels. -->
     <integer-array name="config_autoBrightnessLevels">
         <item>1</item>
         <item>2</item>
-        <item>5</item>
-        <item>9</item>
-        <item>13</item>
-        <item>17</item>
-        <item>21</item>
-        <item>26</item>
-        <item>30</item>
-        <item>40</item>
-        <item>83</item>
-        <item>104</item>
-        <item>200</item>
-        <item>400</item>
-        <item>500</item>
-        <item>600</item>
-        <item>700</item>
-        <item>800</item>
-        <item>1000</item>
-        <item>1200</item>
-        <item>1500</item>
-        <item>1800</item>
-        <item>2000</item>
-        <item>2165</item>
-        <item>2680</item>
-        <item>3000</item>
-        <item>3540</item>
-        <item>4000</item>
-    </integer-array>
-    <!-- Array of output values for LCD backlight corresponding to the lux values
-         in the config_autoBrightnessLevels array.  This array should have size one greater
-         than the size of the config_autoBrightnessLevels array.
-         The brightness values must be between 0 and 255 and be non-decreasing.
-         This must be overridden in platform specific overlays -->
-    <integer-array name="config_autoBrightnessLcdBacklightValues">
         <item>4</item>
-        <item>4</item>
-        <item>4</item>
+        <item>6</item>
         <item>8</item>
+        <item>10</item>
         <item>15</item>
         <item>20</item>
-        <item>26</item>
+        <item>25</item>
+        <item>30</item>
         <item>35</item>
+        <item>40</item>
         <item>45</item>
-        <item>46</item>
-        <item>46</item>
-        <item>46</item>
+        <item>50</item>
+        <item>55</item>
         <item>60</item>
-        <item>60</item>
-        <item>60</item>
-        <item>64</item>
-        <item>66</item>
+        <item>65</item>
         <item>70</item>
-        <item>73</item>
+        <item>75</item>
         <item>80</item>
-        <item>88</item>
-        <item>110</item>
-        <item>130</item>
-        <item>135</item>
-        <item>145</item>
+        <item>85</item>
+        <item>90</item>
+        <item>95</item>
+        <item>100</item>
+        <item>120</item>
+        <item>140</item>
+        <item>160</item>
         <item>180</item>
         <item>200</item>
+        <item>220</item>
         <item>240</item>
-        <item>255</item>
+        <item>260</item>
+        <item>280</item>
+        <item>300</item>
+        <item>320</item>
+        <item>340</item>
+        <item>360</item>
+        <item>380</item>
+        <item>400</item>
+        <item>420</item>
+        <item>440</item>
+        <item>460</item>
+        <item>480</item>
+        <item>500</item>
+        <item>700</item>
+        <item>900</item>
+        <item>1100</item>
+        <item>1300</item>
+        <item>1500</item>
+        <item>1700</item>
+        <item>1900</item>
+        <item>2000</item>
+        <item>2500</item>
+        <item>3000</item>
+        <item>3500</item>
+        <item>4000</item>
+        <item>4500</item>
+        <item>5000</item>
+        <item>5500</item>
+        <item>6000</item>
+        <item>6500</item>
+        <item>7000</item>
+        <item>7500</item>
+        <item>8000</item>
     </integer-array>
+
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>4.2</item>
+        <item>6</item>
+        <item>7.8</item>
+        <item>15.8</item>
+        <item>22.1</item>
+        <item>28.4</item>
+        <item>37.8</item>
+        <item>54.6</item>
+        <item>74.6</item>
+        <item>91.4</item>
+        <item>101.9</item>
+        <item>102.9</item>
+        <item>102.9</item>
+        <item>102.9</item>
+        <item>104</item>
+        <item>104</item>
+        <item>105</item>
+        <item>105</item>
+        <item>105</item>
+        <item>106.1</item>
+        <item>106.1</item>
+        <item>107.1</item>
+        <item>108.2</item>
+        <item>108.2</item>
+        <item>108.2</item>
+        <item>111.3</item>
+        <item>113.4</item>
+        <item>115.5</item>
+        <item>117.6</item>
+        <item>119.7</item>
+        <item>121.8</item>
+        <item>123.9</item>
+        <item>125</item>
+        <item>128.1</item>
+        <item>129.2</item>
+        <item>131.3</item>
+        <item>134.4</item>
+        <item>136.5</item>
+        <item>137.6</item>
+        <item>140.7</item>
+        <item>142.8</item>
+        <item>143.9</item>
+        <item>147</item>
+        <item>149.1</item>
+        <item>151.2</item>
+        <item>177.5</item>
+        <item>205.8</item>
+        <item>233.1</item>
+        <item>260.4</item>
+        <item>283.5</item>
+        <item>315</item>
+        <item>336</item>
+        <item>351.8</item>
+        <item>420</item>
+        <item>437.5</item>
+        <item>440</item>
+        <item>442</item>
+        <item>444</item>
+        <item>446</item>
+        <item>448</item>
+        <item>450</item>
+        <item>470</item>
+        <item>490</item>
+        <item>520</item>
+        <item>550</item>
+    </array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues" />
 </resources>
