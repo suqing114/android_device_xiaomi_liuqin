@@ -65,7 +65,10 @@ TARGET_SCREEN_DENSITY := 400
 LIUQIN_KERNEL := device/xiaomi/liuqin-kernel
 
 TARGET_KERNEL_PLATFORM_TARGET :=
-TARGET_KERNEL_SOURCE :=
+# Header-only stand-in (version fields + headers_install from the Kleaf UAPI tarball)
+TARGET_KERNEL_SOURCE := $(LIUQIN_KERNEL)/headers-src
+TARGET_KERNEL_CONFIG := gki_defconfig
+TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_KERNEL_BAZEL_FLAGS :=
 TARGET_KERNEL_VERSION := 6.6
 TARGET_PREBUILT_KERNEL := $(LIUQIN_KERNEL)/Image
