@@ -27,6 +27,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
+# MikuUI does not add the LineageOS HAL matrix on its own (vendor/lineage does);
+# without it the vendor.lineage.health@2 / touch@1 instances fail the VINTF check.
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    hardware/lineage/interfaces/compatibility_matrices/compatibility_matrix.lineage.xml
+
 # Kernel modules
 liuqin_vendor_modules := \
     ktz8866.ko \
