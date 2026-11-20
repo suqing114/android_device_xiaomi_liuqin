@@ -1,20 +1,25 @@
 #
-# Copyright (C) 2026 The LineageOS Project
-#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
+
+TARGET_MIKU_BUILD_VARIANT := UNOFFICIAL
+MIKU_GAPPS := true
+
+# Builder / maintainer (ro.miku.maintainer); versioning.mk falls back to BuildBot when empty.
+MIKU_MASTER := suqing114
 
 # Inherit from liuqin device
 $(call inherit-product, device/xiaomi/liuqin/device.mk)
 
-# Inherit from the Wi-Fi-only tablet Lineage configuration
-$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
+# MikuUI tablet product configuration
+$(call inherit-product, vendor/miku/build/product/miku_product_tab.mk)
 
-PRODUCT_NAME := lineage_liuqin
+PRODUCT_NAME := miku_liuqin
 PRODUCT_DEVICE := liuqin
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Xiaomi
-PRODUCT_MODEL := 23046RP50C
+PRODUCT_MODEL := Xiaomi Pad 6 Pro
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="liuqin-user 15 AQ3A.250226.002 OS3.0.7.0.VMYCNXM release-keys" \

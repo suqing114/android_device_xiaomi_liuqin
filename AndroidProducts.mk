@@ -5,4 +5,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_liuqin.mk
+    $(LOCAL_DIR)/miku_liuqin.mk
+
+COMMON_LUNCH_CHOICES := \
+    miku_liuqin-cp2a-user \
+    miku_liuqin-cp2a-userdebug

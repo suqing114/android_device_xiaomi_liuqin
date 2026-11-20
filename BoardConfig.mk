@@ -51,3 +51,43 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Screen density
 TARGET_SCREEN_DENSITY := 400
+
+# ---------------------------------------------------------------------------
+# MikuUI: prebuilt 6.6 kernel.
+# MikuUI's kernel.mk cannot drive a Kleaf build, so the Kleaf dist output
+# (cupid sm8450 6.6 + liuqin-LAB patches, target_product=liuqin) is packaged
+# in device/xiaomi/liuqin-kernel (branch miku-6.6) by
+# /opt/miku-cinderella/k66/pack66.py, which reproduces LineageOS kernel.mk's
+# Kleaf module split: vendor_boot = BOOT_KERNEL_MODULES + deps, recovery =
+# RECOVERY_KERNEL_MODULES + deps, system_dlkm = system_dlkm.modules.load,
+# vendor_dlkm = every other module.
+# ---------------------------------------------------------------------------
+LIUQIN_KERNEL := device/xiaomi/liuqin-kernel
+
+TARGET_KERNEL_PLATFORM_TARGET :=
+TARGET_KERNEL_SOURCE :=
+TARGET_KERNEL_BAZEL_FLAGS :=
+TARGET_KERNEL_VERSION := 6.6
+TARGET_PREBUILT_KERNEL := $(LIUQIN_KERNEL)/Image
+TARGET_PREBUILT_KERNEL_HEADERS := $(LIUQIN_KERNEL)/kernel-uapi-headers.tar.gz
+
+BOARD_PREBUILT_DTBIMAGE_DIR := $(LIUQIN_KERNEL)/dtbs
+BOARD_PREBUILT_DTBOIMAGE := $(LIUQIN_KERNEL)/dtbs/dtbo.img
+
+# Module lists are already resolved in the prebuilt dir.
+BOOT_KERNEL_MODULES :=
+RECOVERY_KERNEL_MODULES :=
+BOARD_RECOVERY_KERNEL_MODULES_LOAD :=
+
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/vendor_ramdisk/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/vendor_ramdisk/modules.load))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/vendor_ramdisk/modules.load.recovery))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(LIUQIN_KERNEL)/vendor_ramdisk/modules.blocklist
+
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/vendor_dlkm/*.ko)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/vendor_dlkm/modules.load))
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(LIUQIN_KERNEL)/vendor_dlkm/modules.blocklist
+
+BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/system_dlkm/*.ko)
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/system_dlkm/modules.load))
+BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(LIUQIN_KERNEL)/system_dlkm/modules.blocklist
