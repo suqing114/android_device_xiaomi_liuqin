@@ -8,6 +8,10 @@
 TARGET_IS_TABLET := true
 
 # Inherit from xiaomi sm8450-common
+# MikuUI: fstab with EROFS entries. PRODUCT_COPY_FILES is first-wins, so this
+# must stay before the sm8450-common inherit (which copies its ext4-only fstab).
+PRODUCT_COPY_FILES +=     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.qcom     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+
 $(call inherit-product, device/xiaomi/sm8450-common/common.mk)
 
 # Inherit from the proprietary version
@@ -56,7 +60,7 @@ PRODUCT_PACKAGES += \
     WifiResLiuqin
 
 # Product characteristics
-PRODUCT_CHARACTERISTICS := tablet
+PRODUCT_CHARACTERISTICS := tablet,nosdcard
 
 # Recovery
 $(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
@@ -82,3 +86,27 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+# ---------------------------------------------------------------------------
+# MikuUI liuqin customizations carried over from the 5.10 build
+# ---------------------------------------------------------------------------
+# Recovery: themed UI assets come from recovery/root (copied by the build),
+# /data decryption helper, and the KeyMint declaration recovery needs to talk to
+# the vendor KeyMint service fbe_helper starts.
+PRODUCT_PACKAGES += fbe_helper
+PRODUCT_COPY_FILES +=     vendor/xiaomi/sm8450-common/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/vintf/manifest/keymint-recovery.xml
+
+# Recovery touch firmware also in the kernel's direct-load path
+PRODUCT_COPY_FILES +=     $(foreach f,fw_csot fw_tm mp_csot mp_tm,         vendor/xiaomi/liuqin/proprietary/vendor/firmware/novatek_nt36532_m81_$(f).bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_nt36532_m81_$(f).bin)
+
+# Tablet
+PRODUCT_COPY_FILES +=     frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml     $(LOCAL_PATH)/configs/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
+$(call inherit-product, $(SRC_TARGET_DIR)/product/window_extensions.mk)
+PRODUCT_PRODUCT_PROPERTIES +=     ro.setupwizard.rotation_locked=false
+
+# Wi-Fi only: drop telephony apps; SecureElement has no backing HAL
+PRODUCT_PACKAGES +=     RemoveTelephonyPackages     liuqin_overrides
+
+# Launcher3 overlay and MikuUI maintainer info
+PRODUCT_PACKAGES +=     LiuqinLauncher3
+DEVICE_PACKAGE_OVERLAYS +=     $(LOCAL_PATH)/overlay-miku

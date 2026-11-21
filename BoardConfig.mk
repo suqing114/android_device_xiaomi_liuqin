@@ -55,7 +55,7 @@ TARGET_SYSTEM_PROP += $(DEVICE_PATH)/properties/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Screen density
-TARGET_SCREEN_DENSITY := 400
+TARGET_SCREEN_DENSITY := 340
 
 # ---------------------------------------------------------------------------
 # MikuUI: prebuilt 6.6 kernel.
@@ -109,3 +109,21 @@ BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(LIUQIN_KERNEL)/vendor_dlkm/modul
 BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/system_dlkm/*.ko)
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/system_dlkm/modules.load))
 BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(LIUQIN_KERNEL)/system_dlkm/modules.blocklist
+
+# ---------------------------------------------------------------------------
+# MikuUI liuqin customizations carried over from the 5.10 build
+# ---------------------------------------------------------------------------
+# Read-only partitions are EROFS (fstab.qcom / recovery.fstab keep ext4+erofs entries)
+BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/recovery.fstab
+
+# Recovery display: the panel scans out portrait; minui must not rotate or flush
+TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_NONE
+TARGET_RECOVERY_OVERSCAN_PERCENT := 0
+TARGET_RECOVERY_NO_INITIAL_MODSET_FLUSH := true
