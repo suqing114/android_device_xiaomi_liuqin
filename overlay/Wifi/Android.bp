@@ -5,6 +5,6 @@
 //
 
 runtime_resource_overlay {
-    name: "LiuqinWifi",
+    name: "WifiResLiuqin",
     device_specific: true,
 }

@@ -1,13 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <device name="Android">
     <item name="none">0</item>
+
+    <!-- Additional power used when screen is turned on at minimum brightness -->
     <item name="screen.on">122.95</item>
+
+    <!-- Additional power used when screen is at maximum brightness, compared to
+         screen at minimum brightness -->
     <item name="screen.full">1129.85</item>
     <array name="cpu.clusters.cores">
         <value>4</value>
         <value>3</value>
         <value>1</value>
     </array>
+
+    <!-- Different CPU speeds as reported in
+         /sys/devices/system/cpu/cpu0/cpufreq/stats/scaling_available_frequencies -->
     <array name="cpu.core_speeds.cluster0">
         <value>300000</value>
         <value>441600</value>
@@ -24,6 +37,9 @@
         <value>1670400</value>
         <value>1804800</value>
     </array>
+
+    <!-- Additional power used by a CPU from cluster 0 when running at different
+         speeds. Currently this measurement also includes cluster cost. -->
     <array name="cpu.core_power.cluster0">
         <value>72.56</value>
         <value>75.76</value>
@@ -40,6 +56,9 @@
         <value>112.01</value>
         <value>122.78</value>
     </array>
+
+    <!-- Different CPU speeds as reported in
+         /sys/devices/system/cpu/cpu4/cpufreq/stats/scaling_available_frequencies -->
     <array name="cpu.core_speeds.cluster1">
         <value>633600</value>
         <value>768000</value>
@@ -62,6 +81,9 @@
         <value>2649600</value>
         <value>2745600</value>
     </array>
+
+    <!-- Additional power used by a CPU from cluster 1 when running at different
+         speeds. Currently this measurement also includes cluster cost. -->
     <array name="cpu.core_power.cluster1">
         <value>69.10</value>
         <value>72.94</value>
@@ -84,6 +106,9 @@
         <value>349.32</value>
         <value>360.52</value>
     </array>
+
+    <!-- Different CPU speeds as reported in
+         /sys/devices/system/cpu/cpu7/cpufreq/stats/scaling_available_frequencies -->
     <array name="cpu.core_speeds.cluster2">
         <value>787200</value>
         <value>921600</value>
@@ -106,6 +131,9 @@
         <value>2918400</value>
         <value>2995200</value>
     </array>
+
+    <!-- Additional power used by a CPU from cluster 2 when running at different
+         speeds. Currently this measurement also includes cluster cost. -->
     <array name="cpu.core_power.cluster2">
         <value>143.66</value>
         <value>144.33</value>
@@ -128,9 +156,18 @@
         <value>991.49</value>
         <value>1012.24</value>
     </array>
+
+    <!-- Additional power consumption by CPU excluding cluster and core when
+       running -->
     <item name="cpu.active">18.65</item>
+
+    <!-- Current when CPU is idle -->
     <item name="cpu.idle">5.81</item>
+
+    <!-- Power consumption when CPU is suspended -->
     <item name="cpu.suspend">0</item>
+
+    <!-- This is the battery capacity in mAh (measured at nominal voltage) -->
     <item name="battery.capacity">8600</item>
     <item name="wifi.on">0.82</item>
     <item name="wifi.active">84.56</item>
@@ -150,15 +187,26 @@
     <item name="modem.controller.rx">180</item>
     <item name="modem.controller.tx">186</item>
     <item name="modem.controller.voltage">3700</item>
+
+    <!-- Memory bandwidth power values in mA at the rail. There must be one value
+         for each bucket defined in the device tree. -->
     <array name="memory.bandwidths">
         <value>17</value>
     </array>
+
+    <!-- Idle Receive current for wifi radio in mA. 0 by default -->
     <item name="wifi.controller.idle">1</item>
+
+    <!-- Rx current for wifi radio in mA. 0 by default -->
     <item name="wifi.controller.rx">176</item>
+
+    <!-- Tx current for wifi radio in mA. 0 by default -->
     <item name="wifi.controller.tx">200</item>
     <array name="wifi.controller.tx_levels">
         <value>1</value>
     </array>
+
+    <!-- Operating volatage for wifi radio in mV. 0 by default -->
     <item name="wifi.controller.voltage">3700</item>
     <array name="wifi.batchedscan">
         <value>.0001</value>

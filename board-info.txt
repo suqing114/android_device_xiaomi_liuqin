@@ -1,1 +1,1 @@
-require board=liuqin
+require board=taro|liuqin

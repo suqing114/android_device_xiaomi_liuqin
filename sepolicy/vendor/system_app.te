@@ -1,3 +1,5 @@
-# xiaomi.settings reads reverse wireless charging mode
-allow system_app vendor_sysfs_battery_supply:dir search;
-allow system_app vendor_sysfs_battery_supply:file r_file_perms;
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+dontaudit system_app vendor_default_prop:file { open read getattr map };

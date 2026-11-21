@@ -1,12 +1,7 @@
-# Fingerprint paths, fpdump type, mac_addr, nv_mac and the
-# fingerprint-service.xiaomi binary are all already declared in
-# device/xiaomi/sm8450-common/sepolicy/vendor/file_contexts. Re-declaring
-# them here causes file_contexts.device.sorted.tmp generation to fail
-# with "Multiple [same|different] specifications". Keep only the
-# liuqin-specific Listen-Audio-Service wakeup node.
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
 
-# Wakeup Nodes
-/sys/devices/platform/soc/soc:qcom,msm-audio-apr/soc:qcom,msm-audio-apr:qcom,q6core-audio/soc:qcom,msm-audio-apr:qcom,q6core-audio:sound/Listen\s[0-9]+\sAudio\sService/wakeup/wakeup[0-9]+(/.*)? u:object_r:sysfs_wakeup:s0
-
-# Dolby Media Setting (DMS) HAL - Atmos DAP audio
-/vendor/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service u:object_r:hal_dolby_dms_exec:s0
+# Keyboard cover
+/dev/nanodev0 u:object_r:vendor_nanosic_device:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.keyboard-service\.liuqin u:object_r:hal_keyboardnanoapp_default_exec:s0

@@ -1,32 +1,37 @@
-Device configuration for Xiaomi Pad 6 Pro (liuqin)
-=========================================
+Copyright (C) 2026 The LineageOS Project
 
-The Xiaomi Pad 6 Pro is a flagship tablet from Xiaomi.
+Device configuration for Xiaomi Pad 6 Pro
+==========================================
 
-It was released in April 2023.
+The Xiaomi Pad 6 Pro (codenamed _"liuqin"_) is a Wi-Fi-only tablet from Xiaomi.
 
 ## Device specifications
 
-Basic   | Spec Sheet
--------:|:-------------------------
-SoC     | Qualcomm SM8475 Snapdragon 8+ Gen 1 (4 nm)
-CPU     | Octa-core (1x3.00 GHz Cortex-X2 & 3x2.50 GHz Cortex-A710 & 4x1.80 GHz Cortex-A510)
-GPU     | Adreno 730
-Memory  | 128GB 8GB RAM, 256GB 8GB RAM, 256GB 12GB RAM, 512GB 12GB RAM
-Shipped Android Version | Android 13
-Battery | Li-Po 8600 mAh, non-removable
-Display | IPS TFT LCD, 1B colors, 144Hz, HDR10, 550 nits (CSOT)
+Basic | Spec Sheet
+-----:|:----------
+Platform | Snapdragon 8+ Gen 1 (SM8475)
+RAM & Storage | 8/128 GB, 8/256 GB, 12/256 GB (LPDDR5, UFS 3.1)
+Shipped Android version | 13
+Battery | Non-removable, 8600 mAh
+Display | 11-inch LCD, 1800 × 2880, up to 144 Hz
+Rear cameras | 50 MP wide, 2 MP depth
+Front camera | 20 MP
+Fingerprint | FPC1552 side-mounted sensor
 
-## Device picture
+This tree deliberately does not declare cellular, GNSS, NFC, or vibrator hardware.
 
-![liuqin](https://cdn.cnbj0.fds.api.mi-img.com/b2c-shopapi-pms/pms_1681708013.08067335.png "liuqin")
+## Building
 
-## Copyright
+This tree targets LineageOS 23.2 and requires the matching Xiaomi SM8450
+common tree, kernel, device trees and modules with liuqin support. Four-speaker
+calibration also requires [PAL change 495821](https://review.lineageos.org/c/LineageOS/android_vendor_qcom_opensource_arpal-lx/+/495821).
+These prerequisites must be integrated before a checkout using only the
+official dependencies can build this device.
 
-```
-#
-# Copyright (C) 2023 The LineageOS Project
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-```
+Use the shared `tools/extract-utils` infrastructure to extract proprietary
+files with `./extract-files.py`, or pass a stock dump directory. The default
+device blobs and firmware come from OS3.0.7.0.VMYCNXM. Recovery reuses the
+extracted touch firmware from `vendor/xiaomi/liuqin`.
+
+Build and validate the `userdebug` variant, including Lineage Recovery,
+encryption, OTA and accessories, before submitting for official support.

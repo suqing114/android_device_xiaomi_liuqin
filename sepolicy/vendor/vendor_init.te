@@ -1,7 +1,6 @@
-set_prop(vendor_init, vendor_fp_prop)
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
 
-# create the IPA char-dev node
-allow vendor_init vendor_ipa_dev:file { create write open };
-# benign on a wifi-only tablet / inherited init.rc setprop
-dontaudit vendor_init radio_prop:file read;
-dontaudit vendor_init default_prop:property_service set;
+allow vendor_init vendor_ipa_dev:file create_file_perms;
+allow vendor_init vendor_ipa_dev:chr_file w_file_perms;

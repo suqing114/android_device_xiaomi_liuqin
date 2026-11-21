@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL-->
     <string name="def_device_name_simple">Xiaomi Pad 6 Pro</string>
-    
-    <!-- Enable auto rotation switching by default -->
-    <bool name="def_accelerometer_rotation">true</bool>
-    
-    <!-- Set default screen rotation to 90 degrees, 1 refers to value of android.view.Surface.ROTATION_90 -->
-    <integer name="def_user_rotation">1</integer>
 
-    <!-- Show the on-screen keyboard even when a hardware keyboard is connected.
-         liuqin's keyboard-folio pogo connector registers a phantom alphabetic
-         input device ("Xiaomi Keyboard", vendor 0x15d9/product 0x00a3, virtual
-         bus) that is always present even with no folio attached, so Android
-         otherwise suppresses the soft keyboard's keys (only the toolbar strip
-         renders). Defaulting this true keeps the on-screen keyboard usable. -->
-    <bool name="def_show_ime_with_hard_keyboard">true</bool>
+    <!-- Enable auto rotation switching by default. -->
+    <bool name="def_accelerometer_rotation">true</bool>
+    <bool name="def_show_ime_with_hard_keyboard">false</bool>
+
+    <integer name="def_screen_off_timeout">120000</integer>
+
+    <!-- Set default screen rotation to 90 degrees (ROTATION_90). -->
+    <integer name="def_user_rotation">1</integer>
 </resources>

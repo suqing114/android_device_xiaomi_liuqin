@@ -1,63 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Copyright (C) 2023 The LineageOS Project
-
+     Copyright (C) 2026 The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.xiaomi.settings"
-    android:versionCode="1"
-    android:versionName="1.0"
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.liuqinparts"
     android:sharedUserId="android.uid.system">
-
-    <uses-sdk
-        android:minSdkVersion="31"
-        android:targetSdkVersion="31"/>
-
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
     <application
+        android:name=".PartsApplication"
         android:label="@string/app_name"
-        android:persistent="true"
+        android:allowBackup="false"
         android:defaultToDeviceProtectedStorage="true"
-        android:directBootAware="true">
-
+        android:directBootAware="true"
+        android:persistent="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SubSettingsBase.Expressive">
         <receiver
-            android:name=".BootCompletedReceiver"
-            android:exported="true"
-            android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
-            <intent-filter android:priority="1000">
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            android:name=".BootReceiver"
+            android:exported="false">
+            <intent-filter>
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
-
+        <service
+            android:name=".PartsService"
+            android:exported="false"
+            android:singleUser="true" />
         <activity
-            android:name=".peripheral.StylusSettingsActivity"
-            android:label="@string/stylus_title"
-            android:theme="@style/Theme.SubSettingsBase"
-            android:exported="true">
+            android:name=".GestureActivity"
+            android:exported="false" />
+        <activity-alias
+            android:name=".DoubleTapActivity"
+            android:targetActivity=".GestureActivity"
+            android:exported="true"
+            android:label="@string/double_tap_title">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <meta-data
                 android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.system" />
-            <meta-data
-                android:name="com.android.settings.icon"
-                android:resource="@drawable/ic_settings_stylus" />
+                android:value="com.android.settings.category.ia.gestures" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-253" />
+                android:value="-120" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/double_tap_summary" />
+        </activity-alias>
+        <activity-alias
+            android:name=".PickupActivity"
+            android:targetActivity=".GestureActivity"
+            android:exported="true"
+            android:label="@string/pickup_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-119" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/pickup_summary" />
+        </activity-alias>
+        <activity-alias
+            android:name=".PenWakeActivity"
+            android:targetActivity=".GestureActivity"
+            android:exported="true"
+            android:label="@string/pen_wake_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-118" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/pen_wake_summary" />
+        </activity-alias>
+        <activity
+            android:name=".StylusAndKeyboardActivity"
+            android:exported="true"
+            android:label="@string/stylus_and_keyboard_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.homepage" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="top_level_personalize_category" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-5" />
+            <meta-data
+                android:name="com.android.settings.keyhint"
+                android:value="top_level_stylus_and_keyboard" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/stylus_and_keyboard_summary" />
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_stylus_note" />
+            <meta-data
+                android:name="com.android.settings.icon_color_scheme"
+                android:value="green" />
+            <meta-data
+                android:name="com.android.settings.icon_tintable"
+                android:value="true" />
         </activity>
-
-        <service
-            android:name=".peripheral.KeyboardUtilsService"
-            android:exported="true">
-        </service>
-
-        <service
-            android:name=".peripheral.PenUtilsService"
-            android:exported="true">
-        </service>
-
+        <activity
+            android:name=".StylusSettingsActivity"
+            android:exported="true"
+            android:label="@string/stylus_title" />
+        <activity
+            android:name=".KeyboardSettingsActivity"
+            android:exported="true"
+            android:label="@string/keyboard_title" />
+        <provider
+            android:name=".ConfigPanelSearchIndexablesProvider"
+            android:authorities="org.lineageos.liuqinparts"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.READ_SEARCH_INDEXABLES">
+            <intent-filter>
+                <action android:name="android.content.action.SEARCH_INDEXABLES_PROVIDER" />
+            </intent-filter>
+        </provider>
     </application>
 </manifest>

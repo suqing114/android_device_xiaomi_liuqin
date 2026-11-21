@@ -1,13 +1,8 @@
 //
-// SPDX-FileCopyrightText: 2023 The LineageOS Project
+// Copyright (C) 2026 The LineageOS Project
+//
 // SPDX-License-Identifier: Apache-2.0
 //
 
 soong_namespace {
-    imports: [
-        "hardware/xiaomi",
-    ],
 }
-
-// Note: WiFi firmware symlinks (qca6490 wlan_mac.bin / WCNSS_qcom_cfg.ini)
-// are provided by device/xiaomi/sm8450-common which we inherit from.

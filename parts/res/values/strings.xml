@@ -1,16 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-     Copyright (C) 2023 The LineageOS Project
-
+     Copyright (C) 2026 The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- App Name -->
-    <string name="app_name">Xiaomi Parts</string>
-
-    <!-- Xiaomi Stylus -->
+    <string name="app_name">Tablet settings</string>
+    <string name="double_tap_title">Double-tap to check tablet</string>
+    <string name="double_tap_summary">Wake the screen with a double tap.</string>
+    <string name="pickup_title">Lift to check tablet</string>
+    <string name="pickup_summary">Wake the screen when you pick up your tablet.</string>
+    <string name="pen_wake_title">Tap with stylus to wake</string>
+    <string name="pen_wake_summary">Wake the screen with a connected stylus.</string>
+    <string name="use_gesture">Use gesture</string>
     <string name="stylus_title">Stylus</string>
-    <string name="stylus_switch_title">Force recognize stylus</string>
-    <string name="stylus_switch_summary">Enable this settings to allow using third party styluses</string>
-    <string name="stylus_charging_toast">Pen charging: %1$s%%</string>
+    <string name="keyboard_title">Magnetic keyboard</string>
+    <string name="stylus_and_keyboard_title">Stylus &amp; keyboard</string>
+    <string name="stylus_and_keyboard_summary">Stylus, magnetic keyboard</string>
+    <string name="device_info_title">Device information</string>
+    <string name="connection_title">Connection</string>
+    <string name="battery_title">Battery</string>
+    <string name="firmware_title">Firmware version</string>
+    <string name="backlight_title">Keyboard backlight</string>
+    <string name="brightness_title">Brightness</string>
+    <string name="backlight_auto_title">Auto-adjust keyboard backlight</string>
+    <string name="touchpad_title">Touchpad</string>
+    <string name="tap_to_click_title">Tap to click</string>
+    <string name="connected">Connected</string>
+    <string name="disconnected">Not connected</string>
+    <string name="connecting">Connecting</string>
+    <string name="pairing">Pairing</string>
+    <string name="bluetooth_off">Bluetooth is off</string>
+    <string name="connection_failed">Connection failed</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="charging_battery">%1$d%%, attached</string>
+    <string name="battery_percent">%1$d%%</string>
 </resources>
