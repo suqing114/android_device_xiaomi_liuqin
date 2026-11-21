@@ -85,11 +85,12 @@ BOARD_PREBUILT_DTBOIMAGE := $(LIUQIN_KERNEL)/dtbs/dtbo.img
 # Module lists are already resolved in the prebuilt dir.
 BOOT_KERNEL_MODULES :=
 RECOVERY_KERNEL_MODULES :=
-BOARD_RECOVERY_KERNEL_MODULES_LOAD :=
+# Recovery modules go into the recovery ramdisk (liuqin has a recovery partition).
+BOARD_RECOVERY_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/recovery/*.ko)
+BOARD_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/recovery/modules.load))
 
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/vendor_ramdisk/*.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/vendor_ramdisk/modules.load))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(LIUQIN_KERNEL)/vendor_ramdisk/modules.load.recovery))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(LIUQIN_KERNEL)/vendor_ramdisk/modules.blocklist
 
 BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(LIUQIN_KERNEL)/vendor_dlkm/*.ko)
