@@ -82,6 +82,15 @@ TARGET_PREBUILT_KERNEL_HEADERS := $(LIUQIN_KERNEL)/kernel-uapi-headers.tar.gz
 BOARD_PREBUILT_DTBIMAGE_DIR := $(LIUQIN_KERNEL)/dtbs
 BOARD_PREBUILT_DTBOIMAGE := $(LIUQIN_KERNEL)/dtbs/dtbo.img
 
+# Do not strip the prebuilt modules: Kleaf already strips debug info, and
+# stripping again drops the appended signatures of the GKI modules
+# (libarc4.ko, rfkill.ko, ...). With CONFIG_MODULE_SIG_PROTECT the kernel then
+# refuses them and first-stage parallel module loading hangs (black screen).
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_KERNEL_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+BOARD_DO_NOT_STRIP_RECOVERY_MODULES := true
+
 # Module lists are already resolved in the prebuilt dir.
 BOOT_KERNEL_MODULES :=
 RECOVERY_KERNEL_MODULES :=
