@@ -82,7 +82,3 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
-
-# DIAG (temporary): persist early boot logs to /metadata
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/init.miku-diag.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.miku-diag.rc
