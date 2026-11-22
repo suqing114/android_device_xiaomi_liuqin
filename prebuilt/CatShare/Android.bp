@@ -15,6 +15,8 @@ android_app_import {
     system_ext_specific: true,
     // Signed with the CatShare release key kept outside the tree, so builds stay updatable.
     presigned: true,
+    // Already zipaligned with uncompressed dex/JNI (checked by the build), keep its v2 signature.
+    preprocessed: true,
     dex_preopt: {
         enabled: false,
     },
