@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CatShare (Mutual Transfer Alliance client) as a built-in system feature:
+     LOCAL_MAC_ADDRESS  - the alliance handshake needs the real p2p0 MAC
+     WRITE_SECURE_SETTINGS - claim the share sheet's nearby-sharing slot -->
+<permissions>
+    <privapp-permissions package="moe.reimu.catshare">
+        <permission name="android.permission.LOCAL_MAC_ADDRESS"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+</permissions>

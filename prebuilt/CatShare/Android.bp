@@ -1,0 +1,39 @@
+//
+// CatShare: open-source client for the Mutual Transfer Alliance (Xiaomi / OPPO / vivo
+// cross-brand file transfer). MIT licensed, https://github.com/suqing114/CatShare
+// (fork of kmod-midori/CatShare, branch liuqin-system @ 04e06a8: MAC lookup via WifiP2pManager + system integration).
+//
+// Installed as a privileged system_ext app (shown as "互传": Settings entry, share-sheet
+// nearby slot, QS tile, receive at boot). It holds LOCAL_MAC_ADDRESS because the alliance
+// handshake needs the real p2p0 MAC, which SELinux hides from every priv_app via netlink,
+// but the Wi-Fi framework reports to LOCAL_MAC_ADDRESS holders.
+//
+android_app_import {
+    name: "CatShare",
+    apk: "CatShare.apk",
+    privileged: true,
+    system_ext_specific: true,
+    // Signed with the CatShare release key kept outside the tree, so builds stay updatable.
+    presigned: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "privapp-permissions-catshare.xml",
+        "default-permissions-catshare.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-catshare.xml",
+    src: "privapp-permissions-catshare.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "default-permissions-catshare.xml",
+    src: "default-permissions-catshare.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}

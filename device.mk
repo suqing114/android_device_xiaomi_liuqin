@@ -110,3 +110,6 @@ PRODUCT_PACKAGES +=     RemoveTelephonyPackages     liuqin_overrides
 # Launcher3 overlay and MikuUI maintainer info
 PRODUCT_PACKAGES +=     LiuqinLauncher3
 DEVICE_PACKAGE_OVERLAYS +=     $(LOCAL_PATH)/overlay-miku
+
+# Mutual Transfer Alliance (Xiaomi / OPPO / vivo cross-brand transfer) via CatShare
+PRODUCT_PACKAGES +=     CatShare
