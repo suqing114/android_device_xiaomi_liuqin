@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Share sheet nearby-sharing button: 互传 (CatShare, Mutual Transfer Alliance).
-         CatShare also writes Settings.Secure.nearby_sharing_component at boot, because
-         Google Play services sets that setting to Quick Share and it overrides this default. -->
-    <string name="config_defaultNearbySharingComponent" translatable="false">moe.reimu.catshare/moe.reimu.catshare.ShareActivity</string>
-</resources>
